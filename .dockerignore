@@ -1,0 +1,17 @@
+.git
+.github
+.idea
+.kotlin
+.gradle
+build
+app/build
+*.log
+hs_err_pid*.log
+local.properties
+.env
+.env.*
+!.env.example
+scripts
+*.csv
+*.zip
+README.md
