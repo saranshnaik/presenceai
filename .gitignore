@@ -6,9 +6,6 @@
 /.github/*
 !/.github/workflows/
 !/.gitignore
-!/.kotlin/
-/.kotlin/*
-!/.kotlin/errors/
 !/app/
 /app/*
 !/app/.gitignore
@@ -86,11 +83,8 @@
 !/gradle.properties
 !/gradlew
 !/gradlew.bat
-!/hs_err_pid11896.log
-!/hs_err_pid23900.log
 !/PRESENCE_AI_56k_FULL.csv
 !/presenceai
-!/presenceai_dataset.csv
 !/README.md
 !/scripts/
 !/settings.gradle.kts

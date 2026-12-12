@@ -91,15 +91,15 @@ Dockerfile, scripts/smoke-test.sh, .github/workflows/docker.yml
 
 ## Results / metrics
 
-N/A: the repository contains no evaluation numbers. The debug APK is about 21 MB. It includes a development dataset (`PRESENCE_AI_56k_FULL.csv`; `presenceai_dataset.csv` is empty) and unit tests for the bandit and the Gemini module.
+N/A: the repository contains no evaluation numbers. The debug APK is about 21 MB. It includes a development dataset (`PRESENCE_AI_56k_FULL.csv`; `presenceai_dataset.csv` is not tracked, the app reads it from its own files directory) and unit tests for the bandit and the Gemini module.
 
 ## Limitations & roadmap
 
 - Hackathon prototype: not a validated digital-wellbeing or medical tool. The ML and RL parts demonstrate the adaptive approach.
 - **Git history contains Gemini/GCP-style API keys** (gitleaks found 4 in the March 2026 commits). The current code reads the key from `BuildConfig`, but revoke any key that was ever committed.
-- Development leftovers are committed: `.kotlin/errors/*.log` and two `hs_err_pid*.log` crash logs, plus `presenceai.zip` inside the source tree. They could be removed from the repository.
+- A development leftover is committed: `presenceai.zip` inside the source tree. It could be removed from the repository.
 - The old README said API level 24, JDK 11 and Gradle 8.0; the build files actually need minSdk 26, JDK 17 and Gradle 8.13.
-- **As committed, 3 of the 68 unit tests fail** (`BanditStoreSerdeTest`, a `RuntimeException`); I did not investigate the cause. CI reports them but does not block the APK build. Instrumented tests need a device or emulator and are not run in CI.
+- **As committed, 3 of the 68 unit tests fail** (`BanditStoreSerdeTest`, a `RuntimeException`); the cause has not been investigated. CI reports them but does not block the APK build. Instrumented tests need a device or emulator and are not run in CI.
 - **The app did not compile as committed**: a merge-conflict resolution left duplicate imports and a duplicated copy of the reader functions in `CSVReader.kt`. This PR removes them (two small commits).
 - Roadmap: screenshots, evaluation of the learning loop on the dataset, a proper secrets setup for the Gemini key, cleanup of committed build leftovers.
 
