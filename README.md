@@ -97,7 +97,7 @@ N/A: the repository contains no evaluation numbers. The debug APK is about 21 MB
 
 - Hackathon prototype: not a validated digital-wellbeing or medical tool. The ML and RL parts demonstrate the adaptive approach.
 - **Git history contains Gemini/GCP-style API keys** (gitleaks found 4 in the March 2026 commits). The current code reads the key from `BuildConfig`, but revoke any key that was ever committed.
-- Development leftovers are committed: `.idea/`, `.kotlin/errors/*.log` and two `hs_err_pid*.log` crash logs, plus `presenceai.zip` inside the source tree. They could be removed from the repository.
+- Development leftovers are committed: `.kotlin/errors/*.log` and two `hs_err_pid*.log` crash logs, plus `presenceai.zip` inside the source tree. They could be removed from the repository.
 - The old README said API level 24, JDK 11 and Gradle 8.0; the build files actually need minSdk 26, JDK 17 and Gradle 8.13.
 - **As committed, 3 of the 68 unit tests fail** (`BanditStoreSerdeTest`, a `RuntimeException`); I did not investigate the cause. CI reports them but does not block the APK build. Instrumented tests need a device or emulator and are not run in CI.
 - **The app did not compile as committed**: a merge-conflict resolution left duplicate imports and a duplicated copy of the reader functions in `CSVReader.kt`. This PR removes them (two small commits).
